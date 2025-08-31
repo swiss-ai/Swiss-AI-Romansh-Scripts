@@ -1,4 +1,4 @@
-# Swiss-AI Rumantsch Processing Scripts
+# Swiss-AI Romansh Processing Scripts
 
 Utilities and scripts for building and analysing Rumantsch datasets for **pretraining** and **SFT** (supervised fine‑tuning).  
 The repo includes helpers to convert data to chat formats, create Hugging Face datasets, compute token statistics, and generate/score synthetic SFT pairs.
@@ -7,7 +7,7 @@ The repo includes helpers to convert data to chat formats, create Hugging Face d
 ## Repository structure
 
 ```
-Swiss-AI_Rumansh_Scripts/
+Swiss-AI-Romansh-Scripts/
 ├─ Human_SFT_Scripts/
 │  ├─ convert_to_chat_format.py
 │  ├─ create_hf_dataset.py
