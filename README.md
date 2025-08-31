@@ -196,5 +196,8 @@ python Synthetic_SFT_Scripts/translation_sft_RG.py -h
 ##  License
 This project is licensed under the Apache License 2.0 – see the [LICENSE](./LICENSE) file for details.
 
+## Contact
+For questions or corrections, contact: niklasc@icloud.com.
+
 
 ---
