@@ -32,7 +32,7 @@ Swiss-AI-Romansh-Scripts/
 ### 1) Clone or create the repo locally
 ```bash
 # If you already created the GitHub repo:
-git clone https://github.com/canovaniklas/Swiss-AI_Rumansh_Scripts.git
+git clone https://github.com/swiss-ai/Swiss-AI-Romansh-Scripts.git
 cd Swiss-AI_Rumansh_Scripts
 ```
 
