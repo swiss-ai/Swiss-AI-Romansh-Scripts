@@ -2,6 +2,7 @@
 
 Utilities and scripts for building and analysing Rumantsch datasets for **pretraining** and **SFT** (supervised fine‑tuning).  
 The repo includes helpers to convert data to chat formats, create Hugging Face datasets, compute token statistics, and generate/score synthetic SFT pairs.
+Note that this pipeline has been used for https://huggingface.co/datasets/swiss-ai/apertus-posttrain-romansh and https://huggingface.co/datasets/swiss-ai/apertus-pretrain-romansh.
 
 ---
 ## Repository structure
