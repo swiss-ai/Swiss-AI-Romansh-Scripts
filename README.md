@@ -1,4 +1,4 @@
-# Swiss-AI Romansh Processing Scripts
+# Swiss-AI Romansh Scripts
 
 Utilities and scripts used for building and analysing Rumantsch datasets for **pretraining** and **SFT** for Apertus (https://www.swiss-ai.org/apertus).  
 The repo includes helpers to convert data to chat formats, create Hugging Face datasets, compute token statistics, and generate/score synthetic SFT pairs, clean and preprocess data.
