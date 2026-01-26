@@ -1,7 +1,7 @@
 # Swiss-AI Romansh Processing Scripts
 
-Utilities and scripts for building and analysing Rumantsch datasets for **pretraining** and **SFT** (supervised fine‑tuning).  
-The repo includes helpers to convert data to chat formats, create Hugging Face datasets, compute token statistics, and generate/score synthetic SFT pairs.
+Utilities and scripts used for building and analysing Rumantsch datasets for **pretraining** and **SFT** for Apertus (https://www.swiss-ai.org/apertus).  
+The repo includes helpers to convert data to chat formats, create Hugging Face datasets, compute token statistics, and generate/score synthetic SFT pairs, clean and preprocess data.
 Note that this pipeline has been used for https://huggingface.co/datasets/swiss-ai/apertus-posttrain-romansh and https://huggingface.co/datasets/swiss-ai/apertus-pretrain-romansh.
 
 ---
@@ -32,7 +32,6 @@ Swiss-AI-Romansh-Scripts/
 
 ### 1) Clone or create the repo locally
 ```bash
-# If you already created the GitHub repo:
 git clone https://github.com/swiss-ai/Swiss-AI-Romansh-Scripts.git
 cd Swiss-AI_Rumansh_Scripts
 ```
@@ -48,29 +47,15 @@ source venv/bin/activate
 # .\venv\Scripts\Activate
 ```
 
-### 3) Install Python dependencies
-You can install them from the provided requirements file 
+### 3) Install Python dependencies from the requirementsfile
+
 
 ```bash
-# Using requirements.txt
 pip install -r requirements.txt
-
-
-### 4) (Optional) Prepare NLTK data
-If any scripts use NLTK tokenizers, download common packages once:
-```bash
-python - << 'PY'
-import nltk
-for pkg in ["punkt", "punkt_tab", "stopwords"]:
-    try:
-        nltk.download(pkg)
-    except Exception as e:
-        print("Could not download", pkg, e)
-PY
 ```
 
 ### 5) (Optional) Set API keys
-Some synthetic generation or scoring scripts may call external APIs (e.g. OpenAI).  
+Some synthetic generation or scoring scripts call external APIs (e.g. OpenAI).  
 Export your key as an environment variable:
 
 ```bash
@@ -80,20 +65,14 @@ export OPENAI_API_KEY="sk-..."
 # setx OPENAI_API_KEY "sk-..."
 ```
 
-### 6) Verify your environment
-```bash
-python -c "import torch, datasets, transformers, pandas, nltk; print('OK')"
-```
-
 ---
 
 ##  Typical workflows
 
 ### A) Convert raw data to chat format (human SFT prep)
-Target: Convert JSON/JSONL or other structure into a chat-style format for SFT.
-
+Target: Convert to JSONL from different kinds of input data
 ```bash
-# Show options
+# See options
 python Human_SFT_Scripts/convert_to_chat_format.py -h
 
 # Example pattern
@@ -115,7 +94,7 @@ python Human_SFT_Scripts/create_hf_dataset.py \
   --push-to-hub
 ```
 ### C) Universal JSONL builder (pretraining)
-Aggregate multiple data files into a unified gunzipped JSONL file for pertaining.
+Aggregate multiple data files from differnt sources into a unified gunzipped JSONL file for pertaining.
 ```bash
 python Pretraining_Scripts/universal_jsonl_builder.py -h
 
@@ -126,7 +105,7 @@ python Pretraining_Scripts/universal_jsonl_builder.py \
   --out data/pretrain_corpus.jsonl.gz
 ```
 ### D) Interleaver for aligned translations
-Create a gunzipped JSONL file with paragraph-by-paragraph interleavings of aligned translations.
+Create a gunzipped JSONL file with paragraph-by-paragraph interleavings of aligned translations for synthetic data augmentation.
 ```bash
 python Pretraining_Scripts/interleave_jsonl_bilingual.py -h
 
